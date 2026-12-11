@@ -26,3 +26,34 @@ Her sezonun oyun kurallarına göre şekillenen bu bölüm genellikle iki temel 
 
 - Ana Kontrolcü ve Güç: roboRIO (1.0 veya 2.0), Güç Dağıtım Paneli (PDP / PDH), Voltaj Regülatörü (VRM) ve 12V 18Ah robot aküsü.
 - Haberleşme ve Sürücüler: OpenMesh/Vivid-Hosting telsiz (radio), RSL sinyal lambası ve motorları kontrol eden Spark Max / Victor SPX motor sürücüleri.
+
+
+## Shooter Subsystem
+
+ShooterSubsystem, robotun oyun elemanlarını
+atmak için kullanılan mekanizmasını kontrol eder.
+
+### Donanım
+
+- Motor: REV NEO Brushless
+- Motor Controller: REV SPARK MAX
+- Motor Type: Brushless (kBrushless)
+- CAN Communication
+
+### Çalışma Prensibi
+
+ShooterSubsystem, NEO motorunun kontrolünü
+ve konfigürasyonunu yönetir.
+
+İlk sürümde motor, açık çevrim (Open-Loop)
+kontrol yöntemiyle çalıştırılmaktadır.
+
+Motor çıkışı -1.0 ile +1.0 arasında
+bir değerle belirlenir.
+
+### Yapılabilecek iyileştirmeler
+
+- Integrated Encoder ile RPM ölçümü
+- PID tabanlı hız kontrolü
+- Hedef RPM değerine ulaşma kontrolü
+- Atışa hazır durumunun belirlenmesi
