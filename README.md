@@ -30,30 +30,41 @@ Her sezonun oyun kurallarına göre şekillenen bu bölüm genellikle iki temel 
 
 ## Shooter Subsystem
 
-ShooterSubsystem, robotun oyun elemanlarını
-atmak için kullanılan mekanizmasını kontrol eder.
+ShooterSubsystem, robotun oyun elemanlarını 
+fırlatmak için kullanılan mekanizmasını kontrol eder.
 
 ### Donanım
 
 - Motor: REV NEO Brushless
-- Motor Controller: REV SPARK MAX
-- Motor Type: Brushless (kBrushless)
-- CAN Communication
+- Motor Kontrolcüsü: REV SPARK MAX
+- Motor Sayısı: 1
+- Motor Tipi: Brushless
+- İletişim: CAN
 
-### Çalışma Prensibi
+### Çalışma Mantığı
 
-ShooterSubsystem, NEO motorunun kontrolünü
-ve konfigürasyonunu yönetir.
+Shooter mekanizmasında NEO motoru, Flywheel'i 
+doğrudan döndürmektedir. Arada herhangi bir 
+dişli veya kayış aktarımı bulunmamaktadır.
 
-İlk sürümde motor, açık çevrim (Open-Loop)
+Bu nedenle motorun dönüş hızı ile Flywheel'in 
+dönüş hızı birbirine eşittir.
+
+### Encoder ve RPM Ölçümü
+
+NEO motorunun dahili Encoder'ı kullanılarak 
+motorun anlık dönüş hızı ölçülür.
+
+REVLib aracılığıyla okunan hız değeri RPM 
+(dakikadaki devir sayısı) cinsindendir.
+
+### Hız Kontrolü
+
+İlk aşamada motor, Open-Loop (açık çevrim) 
 kontrol yöntemiyle çalıştırılmaktadır.
 
-Motor çıkışı -1.0 ile +1.0 arasında
-bir değerle belirlenir.
+İlerleyen aşamalarda PID tabanlı Closed-Loop 
+(kapalı çevrim) hız kontrolü eklenecektir.
 
-### Yapılabilecek iyileştirmeler
-
-- Integrated Encoder ile RPM ölçümü
-- PID tabanlı hız kontrolü
-- Hedef RPM değerine ulaşma kontrolü
-- Atışa hazır durumunun belirlenmesi
+Bu sistemde ölçülen RPM değeri ile hedef RPM 
+değeri karşılaştırılarak motor çıkışı ayarlanacaktır.
